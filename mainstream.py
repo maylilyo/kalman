@@ -1,3 +1,5 @@
+import os
+
 import pandas as pd
 import numpy as np
 
@@ -11,6 +13,8 @@ from utils.visualization import centroid_visualization_2D, scala_visualization_2
 def main():
     args = get_args()
     custompath = f"../label/{args.n_cluster}"  # 연산을 위해 새롭게 생성된/로드할 데이터의 위치
+    # results/ is gitignored, so create the output folders on a fresh clone
+    os.makedirs(f"./results/average/{args.average_years}", exist_ok=True)
     # data preprocessing
     (
         scala_motion_controls,
